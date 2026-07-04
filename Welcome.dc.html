@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/intheroom-productions-design-system-cbcfeb5b-a38c-4655-84e7-c4ffca802330/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/intheroom-productions-design-system-cbcfeb5b-a38c-4655-84e7-c4ffca802330/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/intheroom-productions-design-system-cbcfeb5b-a38c-4655-84e7-c4ffca802330/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/intheroom-productions-design-system-cbcfeb5b-a38c-4655-84e7-c4ffca802330/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/intheroom-productions-design-system-cbcfeb5b-a38c-4655-84e7-c4ffca802330/tokens/base.css">
+  <link rel="stylesheet" href="_ds/intheroom-productions-design-system-cbcfeb5b-a38c-4655-84e7-c4ffca802330/styles.css">
+  <script src="_ds/intheroom-productions-design-system-cbcfeb5b-a38c-4655-84e7-c4ffca802330/_ds_bundle.js"></script>
+  <style>
+    html,body{margin:0;background:#000;}
+    *{box-sizing:border-box;}
+    a{text-decoration:none;}
+    @keyframes itrFadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes itrSpin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+    @keyframes itrTallyDot{0%{box-shadow:0 0 0 0 rgba(224,39,28,0.6)}70%{box-shadow:0 0 0 8px rgba(224,39,28,0)}100%{box-shadow:0 0 0 0 rgba(224,39,28,0)}}
+    .itr-enter{transition:background .2s cubic-bezier(.2,0,0,1),color .2s cubic-bezier(.2,0,0,1);}
+    .itr-enter:hover{background:var(--ink)!important;color:#000!important;}
+    .itr-enter:active{transform:translateY(1px);}
+  </style>
+</helmet>
+
+<section style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 24px;background:#000;position:relative;overflow:hidden;">
+
+  <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right, var(--ink) 0 33.33%, var(--accent) 33.33% 66.66%, var(--carbon) 66.66% 100%);"></div>
+
+  <div style="display:flex;flex-direction:column;align-items:center;gap:40px;width:100%;max-width:520px;">
+
+    <div style="width:100%;max-width:480px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;">
+      <img src="assets/logo/logo-spin.gif" alt="In The Room Productions" style="width:100%;height:100%;object-fit:contain;display:block;">
+    </div>
+
+
+
+    <div style="width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center;gap:30px;">
+
+      <sc-if value="{{ notReady }}" hint-placeholder-val="{{ true }}">
+        <div style="width:100%;">
+          <div style="height:3px;width:100%;background:var(--carbon);border:1px solid var(--hairline-strong);position:relative;overflow:hidden;">
+            <div style="position:absolute;left:0;top:0;bottom:0;width:{{ progressW }};background:var(--accent);transition:width .12s linear;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+            <span style="font-family:var(--font-mono);font-size:12px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;">{{ progressLabel }}</span>
+            <span style="display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:12px;letter-spacing:1px;color:var(--accent);text-transform:uppercase;"><span style="width:7px;height:7px;border-radius:9999px;background:var(--accent);animation:itrTallyDot 1.6s infinite;"></span>Booting</span>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ ready }}" hint-placeholder-val="">
+        <a href="Home.dc.html" class="itr-enter" style="display:inline-flex;align-items:center;gap:14px;height:56px;padding:18px 44px;background:transparent;color:var(--ink);font-family:var(--font-display);font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--ink);animation:itrFadeUp .4s cubic-bezier(.2,0,0,1) both;">Enter Site<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></a>
+      </sc-if>
+
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:800}}">
+class Component extends DCLogic {
+  state = { progress: 0, ready: false };
+
+  componentDidMount() {
+    this._timer = setInterval(() => {
+      this.setState((s) => {
+        const np = Math.min(100, s.progress + 2);
+        if (np >= 100) {
+          clearInterval(this._timer);
+          this._timer = null;
+          return { progress: 100, ready: true };
+        }
+        return { progress: np };
+      });
+    }, 55);
+  }
+
+  componentWillUnmount() {
+    if (this._timer) clearInterval(this._timer);
+    if (this._raf) cancelAnimationFrame(this._raf);
+  }
+
+  setVideo = (el) => {
+    this._video = el;
+    if (el) {
+      el.addEventListener("loadeddata", this._showVideo);
+      el.addEventListener("error", this._onErr);
+    }
+  };
+  setFallback = (el) => { this._fallback = el; };
+
+  _onErr = () => {
+    if (this._video) this._video.style.display = "none";
+    if (this._fallback) this._fallback.style.display = "block";
+  };
+
+  _showVideo = () => {
+    if (!this._video || !this._video.videoWidth) return;
+    this._video.style.display = "block";
+    if (this._fallback) this._fallback.style.display = "none";
+  };
+
+  renderVals() {
+    const p = this.state.progress;
+    return {
+      progressW: p + "%",
+      progressLabel: "Loading " + p + "%",
+      ready: this.state.ready,
+      notReady: !this.state.ready,
+      setVideo: this.setVideo,
+      setFallback: this.setFallback,
+    };
+  }
+}
+</script>
+</body>
+</html>

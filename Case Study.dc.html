@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/intheroom-productions-design-system-cbcfeb5b-a38c-4655-84e7-c4ffca802330/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/intheroom-productions-design-system-cbcfeb5b-a38c-4655-84e7-c4ffca802330/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/intheroom-productions-design-system-cbcfeb5b-a38c-4655-84e7-c4ffca802330/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/intheroom-productions-design-system-cbcfeb5b-a38c-4655-84e7-c4ffca802330/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/intheroom-productions-design-system-cbcfeb5b-a38c-4655-84e7-c4ffca802330/tokens/base.css">
+  <link rel="stylesheet" href="_ds/intheroom-productions-design-system-cbcfeb5b-a38c-4655-84e7-c4ffca802330/styles.css">
+  <script src="_ds/intheroom-productions-design-system-cbcfeb5b-a38c-4655-84e7-c4ffca802330/_ds_bundle.js"></script>
+  <style>
+    html,body{margin:0;background:#000;}
+    *{box-sizing:border-box;}
+    a{text-decoration:none;}
+    @keyframes itrTallyDot{0%{box-shadow:0 0 0 0 rgba(224,39,28,0.6)}70%{box-shadow:0 0 0 7px rgba(224,39,28,0)}100%{box-shadow:0 0 0 0 rgba(224,39,28,0)}}
+    .itr-navlink{position:relative;}
+    .itr-navlink::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .2s cubic-bezier(.2,0,0,1);}
+    .itr-navlink:hover::after{transform:scaleX(1);}
+    .itr-work:hover .itr-workimg{transform:scale(1.04);}
+    .itr-work:hover{border-color:var(--hairline);}
+    .itr-shot:hover .itr-shotimg{transform:scale(1.05);}
+    .itr-shot:hover{border-color:var(--hairline);}
+  
+    @media (max-width:680px){
+      header > div{flex-wrap:wrap !important;gap:14px !important;padding:10px 18px !important;height:auto !important;justify-content:center !important;}
+      header{height:auto !important;}
+      header img{height:24px !important;}
+      header nav{gap:18px !important;flex-wrap:wrap !important;justify-content:center !important;}
+      header nav a{font-size:12px !important;}
+      section [style*="grid-template-columns"]{grid-template-columns:1fr !important;}
+      footer [style*="grid-template-columns"]{grid-template-columns:1fr 1fr !important;gap:26px !important;}
+      section{padding-left:20px !important;padding-right:20px !important;}
+      .itr-quick{font-size:13px !important;}
+    }
+  </style>
+</helmet>
+
+<div style="background:#000;font-family:var(--font-body);min-height:100vh;">
+
+  <header style="position:sticky;top:0;z-index:50;height:64px;background:rgba(0,0,0,0.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--hairline-strong);display:flex;align-items:center;">
+    <div style="width:100%;max-width:1440px;margin:0 auto;padding:0 40px;display:flex;align-items:center;gap:40px;">
+      <a href="Home.dc.html" style="display:flex;align-items:center;margin-right:auto;">
+        <img src="assets/logo/intheroom-wordmark-white.webp" alt="In The Room Productions" style="height:30px;width:auto;display:block;">
+      </a>
+      <nav style="display:flex;gap:34px;align-items:center;">
+        <a href="About.dc.html" class="itr-navlink" style="font-family:var(--font-body);font-size:14px;letter-spacing:.4px;color:var(--body);">About</a>
+        <a href="Services.dc.html" class="itr-navlink" style="font-family:var(--font-body);font-size:14px;letter-spacing:.4px;color:var(--body);">Services</a>
+        <a href="Case Study.dc.html" class="itr-navlink" style="font-family:var(--font-body);font-size:14px;letter-spacing:.4px;color:var(--ink);">Work</a>
+        <a href="Contact.dc.html" class="itr-navlink" style="font-family:var(--font-body);font-size:14px;letter-spacing:.4px;color:var(--body);">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section style="position:relative;min-height:38vh;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--hairline-strong);">
+    <img src="assets/imagery/still-crew.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+    <div style="position:absolute;inset:0;background:linear-gradient(to right, rgba(0,0,0,0.92), rgba(0,0,0,0.3) 70%, rgba(0,0,0,0.15));"></div>
+    <div style="position:relative;width:100%;max-width:1440px;margin:0 auto;padding:0 40px 48px;">
+      <div style="display:inline-flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:13px;letter-spacing:1px;color:var(--accent);margin-bottom:18px;"><span style="width:7px;height:7px;border-radius:9999px;background:var(--accent);animation:itrTallyDot 1.6s cubic-bezier(.2,0,0,1) infinite;"></span>SELECTED WORK</div>
+      <h1 style="font-family:var(--font-display);font-weight:800;font-size:clamp(54px,9vw,120px);line-height:.92;letter-spacing:-2px;text-transform:uppercase;color:var(--ink);margin:0;">Our Work<span style="color:var(--accent);">.</span></h1>
+    </div>
+  </section>
+
+  <div style="position:sticky;top:64px;z-index:40;background:rgba(0,0,0,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--hairline-strong);">
+    <div style="max-width:1440px;margin:0 auto;padding:18px 40px;display:flex;flex-wrap:wrap;gap:10px;">
+      <sc-for list="{{ filters }}" as="f" hint-placeholder-count="6">
+        <button onClick="{{ f.onClick }}" style="{{ f.style }}">{{ f.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <section style="max-width:1440px;margin:0 auto;padding:48px 40px 96px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:24px;">
+      <sc-for list="{{ visibleWork }}" as="w" hint-placeholder-count="6">
+        <a href="#featured" onClick="{{ w.select }}" class="itr-work" style="position:relative;display:block;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--hairline-strong);transition:border-color .2s cubic-bezier(.2,0,0,1);cursor:pointer;">
+          <img src="{{ w.img }}" alt="" class="itr-workimg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s cubic-bezier(.16,1,.3,1);">
+          <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.05) 55%, rgba(0,0,0,0.3) 100%);"></div>
+          <span style="position:absolute;left:18px;top:16px;display:inline-flex;padding:5px 10px;font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);border:1px solid var(--hairline);">{{ w.tag }}</span>
+          <div style="position:absolute;left:18px;right:18px;bottom:18px;">
+            <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:1px;color:var(--accent);margin-bottom:5px;">{{ w.client }}</div>
+            <h3 style="font-family:var(--font-display);font-size:22px;font-weight:700;line-height:1.1;text-transform:uppercase;color:#fff;margin:0;">{{ w.title }}</h3>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="featured" style="border-top:1px solid var(--hairline-strong);background:var(--surface-soft);">
+    <div style="max-width:1440px;margin:0 auto;padding:96px 40px;">
+      <div style="display:inline-flex;align-items:center;gap:9px;font-family:var(--font-display);font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:18px;">Case Study</div>
+      <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:end;margin-bottom:48px;">
+        <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(38px,5vw,72px);line-height:.96;letter-spacing:-1.5px;text-transform:uppercase;color:var(--ink);margin:0;">{{ sel.title }}</h2>
+        <div style="font-family:var(--font-mono);font-size:13px;letter-spacing:.5px;color:var(--muted);line-height:1.9;">
+          <sc-for list="{{ sel.meta }}" as="m" hint-placeholder-count="4">
+            <div>{{ m }}</div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    <div style="max-width:1440px;margin:0 auto;padding:0 40px;">
+      <div style="position:relative;aspect-ratio:21/9;overflow:hidden;border:1px solid var(--hairline-strong);cursor:zoom-in;" onClick="{{ heroOpen }}">
+        <img src="{{ sel.hero }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+        <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,0.5), rgba(0,0,0,0));pointer-events:none;"></div>
+      </div>
+    </div>
+    <div style="max-width:1440px;margin:0 auto;padding:64px 40px 40px;">
+      <div style="height:3px;width:48px;background:var(--accent);margin-bottom:22px;"></div>
+      <h3 style="font-family:var(--font-display);font-size:22px;font-weight:700;text-transform:uppercase;color:var(--ink);margin:0 0 22px;">The Brief</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;">
+        <p style="font-family:var(--font-body);font-size:16px;font-weight:300;line-height:1.7;color:var(--body);margin:0;">{{ sel.brief }}</p>
+        <p style="font-family:var(--font-body);font-size:16px;font-weight:300;line-height:1.7;color:var(--body);margin:0;">{{ sel.room }} <sc-if value="{{ sel.roomCredit }}" hint-placeholder-val=""><span style="color:var(--accent);">{{ sel.roomCredit }}</span></sc-if></p>
+      </div>
+    </div>
+    <div style="max-width:1440px;margin:0 auto;padding:64px 40px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--hairline-strong);">
+      <sc-for list="{{ sel.scope }}" as="st" hint-placeholder-count="4">
+        <div style="background:var(--surface-soft);padding:28px 24px;display:flex;flex-direction:column;gap:12px;">
+          <span style="font-family:var(--font-display);font-size:42px;font-weight:700;line-height:1;letter-spacing:-1px;color:var(--ink);">{{ st.n }}</span>
+          <span style="font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);">{{ st.label }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="max-width:1440px;margin:0 auto;padding:72px 40px 96px;">
+      <sc-if value="{{ hasGallery }}" hint-placeholder-val="{{ true }}">
+      <div style="font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:20px;">Gallery <span style="color:var(--body);font-weight:300;letter-spacing:.3px;text-transform:none;font-family:var(--font-body);">— click any photo to expand</span></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;">
+        <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="6">
+          <div class="itr-shot" style="position:relative;aspect-ratio:3/2;overflow:hidden;border:1px solid var(--hairline-strong);cursor:zoom-in;" onClick="{{ g.open }}">
+            <img src="{{ g.src }}" alt="" class="itr-shotimg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s cubic-bezier(.16,1,.3,1);">
+          </div>
+        </sc-for>
+      </div>
+      </sc-if>
+      <sc-if value="{{ sel.credit }}" hint-placeholder-val="">
+        <p style="font-family:var(--font-mono);font-size:12px;letter-spacing:.3px;color:var(--muted);margin:18px 0 0;">{{ sel.credit }}</p>
+      </sc-if>
+    </div>
+  </section>
+
+  <section style="position:relative;overflow:hidden;border-top:1px solid var(--hairline-strong);">
+    <img src="assets/imagery/still-event.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+    <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,0.92), rgba(0,0,0,0.6));"></div>
+    <div style="position:relative;max-width:1440px;margin:0 auto;padding:110px 40px;text-align:center;">
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(38px,5.4vw,76px);line-height:1;letter-spacing:-1px;text-transform:uppercase;color:var(--ink);margin:0;max-width:18ch;margin-left:auto;margin-right:auto;">Your event could be next</h2>
+      <div style="display:flex;justify-content:center;gap:14px;margin-top:34px;flex-wrap:wrap;">
+        <a href="Contact.dc.html" style="display:inline-flex;align-items:center;height:56px;padding:20px 40px;background:var(--ink);color:var(--canvas);font-family:var(--font-display);font-size:14px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border:1px solid var(--ink);">Start A Project</a>
+      </div>
+    </div>
+  </section>
+
+  <div style="{{ lightboxStyle }}" onClick="{{ closeLightbox }}">
+    <button onClick="{{ prevShot }}" aria-label="Previous photo" style="position:fixed;left:24px;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:9999px;background:rgba(0,0,0,0.55);border:1px solid var(--hairline-strong);color:#fff;font-family:var(--font-body);font-size:28px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;">&lsaquo;</button>
+    <img src="{{ lightboxSrc }}" onClick="{{ stop }}" alt="" style="max-width:86vw;max-height:84vh;object-fit:contain;border:1px solid var(--hairline-strong);box-shadow:0 24px 80px rgba(0,0,0,0.7);cursor:default;">
+    <button onClick="{{ nextShot }}" aria-label="Next photo" style="position:fixed;right:24px;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:9999px;background:rgba(0,0,0,0.55);border:1px solid var(--hairline-strong);color:#fff;font-family:var(--font-body);font-size:28px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;">&rsaquo;</button>
+    <div style="position:fixed;bottom:28px;left:50%;transform:translateX(-50%);font-family:var(--font-mono);font-size:13px;letter-spacing:1px;color:var(--muted);">{{ lbCounter }}</div>
+    <button onClick="{{ closeLightbox }}" aria-label="Close preview" style="position:fixed;top:24px;right:28px;width:48px;height:48px;border-radius:9999px;background:rgba(0,0,0,0.55);border:1px solid var(--hairline-strong);color:#fff;font-family:var(--font-body);font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;">&times;</button>
+  </div>
+
+  <footer style="background:#000;border-top:1px solid var(--hairline-strong);">
+    <div style="height:3px;background:linear-gradient(to right, var(--ink) 0 33.33%, var(--accent) 33.33% 66.66%, var(--carbon) 66.66% 100%);"></div>
+    <div style="max-width:1440px;margin:0 auto;padding:64px 40px 40px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;">
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+          <img src="assets/logo/intheroom-doormark-white.png" alt="" style="width:28px;height:28px;">
+          <span style="font-family:var(--font-display);font-size:18px;letter-spacing:.5px;color:var(--ink);">INTHE<b style="font-weight:800;">ROOM</b></span>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:18px;">INFO</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <a href="Services.dc.html" style="font-family:var(--font-body);font-size:14px;color:var(--body);">Services</a>
+          <a href="Case Study.dc.html" style="font-family:var(--font-body);font-size:14px;color:var(--body);">Work</a>
+          <a href="About.dc.html" style="font-family:var(--font-body);font-size:14px;color:var(--body);">About</a>
+          <a href="Contact.dc.html" style="font-family:var(--font-body);font-size:14px;color:var(--body);">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:18px;">Connect</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <a href="mailto:major@itrexp.com" style="font-family:var(--font-body);font-size:14px;color:var(--body);">major@itrexp.com</a>
+          <a href="https://www.instagram.com/moreofmajor" target="_blank" rel="noopener" style="font-family:var(--font-body);font-size:14px;color:var(--body);">Instagram</a>
+          <a href="https://www.linkedin.com/in/davontejames" target="_blank" rel="noopener" style="font-family:var(--font-body);font-size:14px;color:var(--body);">LinkedIn</a>
+        </div>
+      </div>
+      <div></div>
+    </div>
+    <div style="max-width:1440px;margin:0 auto;padding:20px 40px 40px;border-top:1px solid var(--hairline-strong);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <span style="font-family:var(--font-mono);font-size:12px;letter-spacing:.5px;color:var(--muted);">© 2026 IN THE ROOM PRODUCTIONS</span>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:2400}}">
+class Component extends DCLogic {
+  state = { filter: "All", selected: 0, lightbox: null };
+  componentDidMount() {
+    try {
+      const p = new URLSearchParams(window.location.search).get("p");
+      if (p != null && !isNaN(parseInt(p, 10))) {
+        this.setState({ selected: parseInt(p, 10) });
+      }
+    } catch (e) {}
+    this._onKey = (e) => {
+      if (this.state.lightbox == null) return;
+      const t = this._lbTotal || 1;
+      if (e.key === "ArrowRight") this.setState(s => ({ lightbox: (s.lightbox + 1 + t) % t }));
+      else if (e.key === "ArrowLeft") this.setState(s => ({ lightbox: (s.lightbox - 1 + t) % t }));
+      else if (e.key === "Escape") this.setState({ lightbox: null });
+    };
+    window.addEventListener("keydown", this._onKey);
+  }
+  componentWillUnmount() { if (this._onKey) window.removeEventListener("keydown", this._onKey); }
+  renderVals() {
+    const B = "https://images.squarespace-cdn.com/content/v1/698a3ce904b59a7ad5ce9a54/";
+    const cats = ["All", "Conference", "Concert", "Experiential", "Premiere"];
+    const projects = [
+      {
+        client: "DR. ERICA JORDAN-THOMAS", title: "7 Figure Educator Live", tag: "Conference", cat: "Conference",
+        img: "assets/imagery/sfe-3.jpg",
+        hero: "assets/imagery/sfe-3.jpg",
+        meta: ["CLIENT \u00b7 DR. ERICA JORDAN-THOMAS", "SECTOR \u00b7 CONFERENCE", "LOCATION \u00b7 ATLANTA, GEORGIA", "ROLE \u00b7 SHOW CALLER + STAGE MANAGER"],
+        brief: "7 Figure Educator Live gathers hundreds of educators from across the world for a multi-day conference. Providing a tightly choreographed program of keynotes, panels, and live coaching sessions.",
+        room: "Major served as show caller and stage manager, being the operational link between the run of show and the room. We supported load-in, calling cues across AV and DJ, alongside coordinating backstage talent movement with stage entrances and exits.",
+        scope: [
+          { n: "01", label: "Show Calling" },
+          { n: "02", label: "Stage Management" },
+          { n: "03", label: "Load-In Support" },
+          { n: "04", label: "AV + DJ Cueing" },
+          { n: "05", label: "Talent Coordination" },
+        ],
+        gallery: [
+          "assets/imagery/sfe-1.jpg",
+          "assets/imagery/sfe-2.jpg",
+          "assets/imagery/sfe-4.jpg",
+          "assets/imagery/sfe-5.jpg",
+          "assets/imagery/sfe-6.jpg",
+          "assets/imagery/sfe-7.jpg",
+          "assets/imagery/sfe-8.jpg",
+          "assets/imagery/sfe-9.jpg",
+        ],
+        credit: "Photo credits by Mecca Gamble.",
+      },
+      {
+        client: "ONE MUSICFEST", title: "One MusicFest", tag: "Concert", cat: "Concert",
+        img: "assets/imagery/omf-1.jpg",
+        hero: "assets/imagery/omf-1.jpg",
+        meta: ["CLIENT \u00b7 ONE MUSICFEST", "SECTOR \u00b7 MUSIC FESTIVAL", "LOCATION \u00b7 PIEDMONT PARK, ATLANTA", "ROLE \u00b7 ARTIST HOSPITALITY"],
+        brief: "One MusicFest is the Southeast's largest annual urban progressive music festival and a two-day celebration of Black culture and music. With previous star-studded lineups spanning The Roots, Mary J. Blige, Future, Jazmine Sullivan, Ludacris, Kehlani, Leon Thomas and more.",
+        room: "Major worked the festival as artist hospitality serving as a liaison between festival and performing artists, ensuring all artists' needs, hospitality, and backstage logistics are executed accurately and coordinated artist dressing rooms assignments.",
+        roomCredit: "(via Level Up Solutions)",
+        scope: [
+          { n: "01", label: "Artist Hospitality" },
+          { n: "02", label: "Green Room Coordination" },
+          { n: "03", label: "Talent Logistics" },
+          { n: "04", label: "On-Site Support" },
+        ],
+        gallery: [
+          "assets/imagery/omf-2.jpg",
+          "assets/imagery/omf-3.jpg",
+          "assets/imagery/omf-4.jpg",
+          "assets/imagery/omf-5.jpg",
+        ],
+        credit: "Photo credits by One MusicFest (via Instagram).",
+      },
+      {
+        client: "LIVE NATION URBAN", title: "HBCU Aware Fest", tag: "Concert", cat: "Concert",
+        img: "assets/imagery/hbcu-1.jpg",
+        hero: "assets/imagery/hbcu-1.jpg",
+        meta: ["CLIENT \u00b7 LIVE NATION URBAN", "SECTOR \u00b7 BENEFIT CONCERT", "LOCATION \u00b7 ATLANTA, GEORGIA", "ROLE \u00b7 ARTIST HOSPITALITY + BACK OF HOUSE"],
+        brief: "Live Nation Urban needed production support for its inaugural HBCU Aware Fest at State Farm Arena \u2014 a historic benefit concert uniting top Black entertainers, cultural leaders, and changemakers to address the student loan debt crisis facing HBCU students nationwide.",
+        room: "Major co-led Artist Hospitality and Back of House management \u2014 overseeing office and dressing room assignments, rider fulfillment, and venue coordination. Over 50+ acts managed across a 21,000+ capacity arena, supporting a concert raising funds toward a $100M student debt relief goal.",
+        roomCredit: "(via Level Up Solutions)",
+        scope: [
+          { n: "01", label: "Artist Hospitality" },
+          { n: "02", label: "Back Of House" },
+          { n: "03", label: "Dressing Room Assignments" },
+          { n: "04", label: "Rider Fulfillment" },
+          { n: "05", label: "Venue Coordination" },
+        ],
+        gallery: [],
+      },
+      {
+        client: "CJ THE DJ", title: "\u201COne Night Only\u201D Live", tag: "Concert", cat: "Concert",
+        img: B + "d69711c7-262a-4dc7-bf31-a59ee4ec5f01/davidmahone-MNB-102524-133.jpg",
+        hero: B + "d69711c7-262a-4dc7-bf31-a59ee4ec5f01/davidmahone-MNB-102524-133.jpg",
+        meta: ["CLIENT \u00b7 CJ THE DJ", "SECTOR \u00b7 LIVE CONCERT", "LOCATION \u00b7 ENMARKET ARENA \u2014 SAVANNAH, GEORGIA", "ROLE \u00b7 END-TO-END PRODUCTION"],
+        brief: "In The Room Productions produced \u201COne Night Only\u201D Live \u2014 a full-scale concert experience that had to land as one seamless show for the room and the camera. Talent, vendors, branding, and broadcast all had to move on a single timeline.",
+        room: "We owned production coordination, vendor sourcing, and talent relations, plus on-site activations, digital advertising and branding, technical directing, and distribution. Every moving part aligned under one timeline and one point of control.",
+        scope: [
+          { n: "01", label: "Production Coordination" },
+          { n: "02", label: "Vendor Sourcing" },
+          { n: "03", label: "Talent Relations" },
+          { n: "04", label: "Activations" },
+          { n: "05", label: "Digital Ad + Branding" },
+          { n: "06", label: "Technical Directing" },
+          { n: "07", label: "Distribution" },
+        ],
+        gallery: [
+          B + "ce05a412-ecac-40da-bfea-c18e04808021/davidmahone-MNB-102524-142.jpg",
+          B + "27ea7320-4e02-4a8d-9a74-9284b6fc840c/davidmahone-MNB-102524-008.jpg",
+          B + "b65b1aea-bfaa-41e5-81e9-7a008f2c0834/davidmahone-MNB-102524-141.jpg",
+          B + "596995f7-62f1-401c-8bab-8e04565729dd/davidmahone-MNB-102524-114.jpg",
+          B + "685f6843-9d31-4f4c-8743-949e03bb0c96/davidmahone-MNB-102524-126.jpg",
+          B + "2191214a-58ca-4ba3-b60e-288f4490c85d/davidmahone-MNB-102524-139.jpg",
+          "assets/imagery/ono-082.webp",
+          "assets/imagery/ono-106.webp",
+          "assets/imagery/ono-138.webp",
+          "assets/imagery/ono-156.webp",
+          "assets/imagery/ono-161.webp",
+          "assets/imagery/ono-167.webp",
+        ],
+        credit: "Photo credits by David Mahone Photography.",
+      },
+      {
+        client: "BLK DATING APP", title: "BLK House Miami", tag: "Experiential", cat: "Experiential",
+        img: B + "0add3eb1-78f0-4320-8389-53f3a5a37cdc/IMG_0661.JPG",
+        hero: B + "0add3eb1-78f0-4320-8389-53f3a5a37cdc/IMG_0661.JPG",
+        meta: ["CLIENT \u00b7 BLK DATING APP", "SECTOR \u00b7 BRAND ACTIVATION", "LOCATION \u00b7 SOUTH BEACH, MIAMI", "ROLE \u00b7 CONTENT DEVELOPMENT"],
+        brief: "In The Room Productions oversaw content development for BLK House, powered by the BLK Dating App. The two-day event in South Beach, Miami brought together college students from around the world and local residents to celebrate spring break with energy and community.",
+        room: "We led content development across both days \u2014 capturing the energy on the ground, shaping the story for social, and keeping the activation on-brand from load-in to wrap.",
+        scope: [
+          { n: "01", label: "Content Development" },
+          { n: "02", label: "On-Site Capture" },
+          { n: "03", label: "Social Storytelling" },
+        ],
+        gallery: [
+          B + "c05aa24a-5a83-4665-9ae6-71f7bccb7d24/DSC00392.jpeg",
+          B + "4a2e78bf-fd5e-46fa-8782-1fe3f84f606b/DSC02312-2.jpg",
+          B + "1938df3c-9110-4ff8-8a5e-a000c7cf1fac/DSC03334.jpg",
+          B + "58e92d6b-224d-433f-b891-fdc194913b9c/DSC03658.jpg",
+          "assets/imagery/blk-01.webp",
+          "assets/imagery/blk-02.webp",
+          "assets/imagery/blk-03.webp",
+          "assets/imagery/blk-04.webp",
+          "assets/imagery/blk-05.webp",
+          "assets/imagery/blk-06.webp",
+          "assets/imagery/blk-07.webp",
+          "assets/imagery/blk-08.webp",
+        ],
+        credit: "Photo credits by David Mahone Photography.",
+      },
+      {
+        client: "NI'COLA MITCHELL", title: "\u201CGiving Hope\u201D Premiere", tag: "Premiere", cat: "Premiere",
+        img: B + "a97fb679-e5dd-427d-bc8b-b9e3ff873618/Photo+Mar+31+2023%2C+10+51+12+AM.JPG",
+        hero: B + "a97fb679-e5dd-427d-bc8b-b9e3ff873618/Photo+Mar+31+2023%2C+10+51+12+AM.JPG",
+        meta: ["CLIENT \u00b7 NI'COLA MITCHELL", "SECTOR \u00b7 FILM PREMIERE", "LOCATION \u00b7 LAS VEGAS, NV \u00b7 WASHINGTON, D.C. \u00b7 ATLANTA, GA", "ROLE \u00b7 PROMOTIONAL RUN"],
+        brief: "ITR was called in to execute the promotional run for the biopic of best-selling author and philanthropist Ni'Cola Mitchell's \u201CGiving Hope,\u201D starring Tatyana Ali.",
+        room: "Our team managed on-site logistics, talent relations, transportation, and press + media for the Washington, D.C., Las Vegas, Nevada, and Atlanta, Georgia stops.",
+        scope: [
+          { n: "01", label: "On-Site Logistics" },
+          { n: "02", label: "Talent Relations" },
+          { n: "03", label: "Transportation" },
+          { n: "04", label: "Press + Media" },
+        ],
+        gallery: [
+          "assets/imagery/giving-hope-bond.webp",
+          "assets/imagery/giving-hope-lifetime.webp",
+          B + "505ba0f2-349b-41fd-954a-84e2739c4871/Photo+Mar+31+2023%2C+8+45+49+AM.JPG",
+          B + "ea980b6b-f6c2-404a-a059-341810b1c483/Photo+Mar+31+2023%2C+11+26+45+AM.JPG",
+          B + "0260d998-eb3b-426c-98ba-45a3b1441f15/Photo+Mar+31+2023%2C+10+48+24+AM.JPG",
+          B + "ef4ecb52-6b2a-4409-ac91-88fd3f316ff9/Photo+Mar+12+2023%2C+6+14+50+PM.JPG",
+          B + "e9432b8d-e859-4ef4-be7e-32d5d502eefc/Photo+Mar+12+2023%2C+2+52+57+PM.JPG",
+          B + "2d06399d-3c70-4840-8205-7f429ac143b5/Photo+Mar+12+2023%2C+7+02+14+PM.JPG",
+        ],
+        credit: "Photo credits by Davonte \"Major\" James.",
+      },
+    ];
+    const filter = this.state.filter;
+    const visibleWork = projects
+      .map((p, i) => Object.assign({}, p, { select: () => this.setState({ selected: i }) }))
+      .filter(p => filter === "All" || p.cat === filter);
+    const sel = projects[this.state.selected] || projects[0];
+    const openLightbox = (i) => this.setState({ lightbox: i });
+    const lbList = [sel.hero].concat(sel.gallery);
+    const total = lbList.length;
+    this._lbTotal = total;
+    const gallery = sel.gallery.map((src, i) => ({ src, open: () => openLightbox(i + 1) }));
+    const lb = this.state.lightbox;
+    const open = lb != null;
+    const go = (d) => (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState(s => ({ lightbox: (s.lightbox + d + total) % total })); };
+    const lightboxStyle = open
+      ? "position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.93);display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:40px;"
+      : "display:none;";
+    const filters = cats.map(c => {
+      const active = c === filter;
+      return {
+        label: c,
+        onClick: () => this.setState({ filter: c }),
+        style: [
+          "padding:9px 18px",
+          "font-family:var(--font-display)",
+          "font-size:12px",
+          "font-weight:700",
+          "letter-spacing:1.5px",
+          "text-transform:uppercase",
+          "cursor:pointer",
+          "border-radius:0",
+          "transition:all .2s cubic-bezier(.2,0,0,1)",
+          active ? "background:var(--ink);color:var(--canvas);border:1px solid var(--ink)" : "background:transparent;color:var(--body);border:1px solid var(--hairline)",
+        ].join(";"),
+      };
+    });
+    return { filters, visibleWork, sel, gallery, hasGallery: gallery.length > 0, lightboxStyle,
+      lightboxSrc: open ? lbList[lb] : "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==",
+      heroOpen: () => openLightbox(0),
+      closeLightbox: () => this.setState({ lightbox: null }),
+      nextShot: go(1), prevShot: go(-1),
+      stop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
+      lbCounter: open ? ((lb + 1) + " / " + total) : "" };
+  }
+}
+</script>
+</body>
+</html>
